@@ -1,0 +1,54 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-and-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: alire-project/setup-alire@v6
+        with:
+          version: '2.1.1'
+          toolchain: 'gnat_native=16.1.0 gprbuild'
+
+      - name: Cache crate dependencies
+        uses: actions/cache@v6
+        with:
+          path: ~/.local/share/alire/releases
+          key: alire-deps-${{ runner.os }}-${{ hashFiles('alire.toml') }}
+
+      - name: Build
+        run: alr -n build
+
+      - name: Build tests
+        run: alr exec -- gprbuild -P tests/provopt_tests.gpr
+
+      - name: Run tests
+        run: |
+          ./tests/bin/test_search
+          ./tests/bin/test_root_finding
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Compare against SciPy
+        run: |
+          pip install scipy
+          python tests/scipy/compare.py
+
+      - name: Build and run examples
+        run: |
+          alr exec -- gprbuild -P examples/provopt_examples.gpr
+          for d in examples/bin/*_demo; do "$d"; done

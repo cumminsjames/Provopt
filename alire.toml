@@ -1,0 +1,12 @@
+name = "provopt"
+description = "Proved optimization: an optimization library in Ada/SPARK"
+version = "0.1.0-dev"
+
+authors = ["James Cummins"]
+maintainers = ["James Cummins <163902131+cumminsjames@users.noreply.github.com>"]
+licenses = "Apache-2.0"
+website = "https://github.com/cumminsjames/provopt"
+tags = ["spark", "optimization", "verification", "numerics"]
+
+[gpr-externals]
+PROVOPT_MODE = ["library", "prove"]

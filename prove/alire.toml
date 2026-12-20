@@ -1,0 +1,26 @@
+# Proof crate, so the library itself doesn't depend on GNATprove.
+
+name = "provopt_prove"
+description = "GNATprove setup for provopt (not published)"
+version = "0.1.0-dev"
+authors = ["James Cummins"]
+maintainers = ["James Cummins <163902131+cumminsjames@users.noreply.github.com>"]
+licenses = "Apache-2.0"
+
+project-files = []
+
+[[depends-on]]
+provopt = "*"
+# Pinned for reproducible proofs.
+gnatprove = "=16.1.0"
+
+[[pins]]
+provopt = { path = ".." }
+
+# Proof output goes to ../obj/development/gnatprove/.
+[build-profiles]
+provopt = "development"
+
+# Includes src/proof/ in the analysis.
+[gpr-set-externals]
+PROVOPT_MODE = "prove"

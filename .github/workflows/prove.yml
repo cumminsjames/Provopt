@@ -1,0 +1,61 @@
+name: Prove
+
+# Fails if any check is unproved.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: prove-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: alire-project/setup-alire@v6
+        with:
+          version: '2.1.1'
+          toolchain: 'gnat_native=16.1.0 gprbuild'
+
+      - name: Cache crate dependencies
+        uses: actions/cache@v6
+        with:
+          path: ~/.local/share/alire/releases
+          key: alire-deps-${{ runner.os }}-${{ hashFiles('alire.toml', 'prove/alire.toml') }}
+
+      - name: Build
+        run: alr -n build
+
+      - name: Prove
+        working-directory: prove
+        run: alr -n exec -- gnatprove -P ../provopt.gpr -j0
+
+      - name: Write proof summary
+        if: always()
+        run: |
+          out=obj/development/gnatprove/gnatprove.out
+          if [ -f "$out" ]; then
+            {
+              echo '## GNATprove summary'
+              echo '```'
+              sed -n '/^SPARK Analysis results/,/^Total/p' "$out"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload proof report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gnatprove-report
+          path: |
+            obj/development/gnatprove/gnatprove.out
+            obj/development/gnatprove/gnatprove.sarif
+          if-no-files-found: ignore

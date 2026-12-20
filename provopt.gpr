@@ -1,0 +1,47 @@
+with "config/provopt_config.gpr";
+project Provopt is
+
+   for Library_Name use "Provopt";
+   for Library_Version use Project'Library_Name & ".so." & Provopt_Config.Crate_Version;
+
+   for Source_Dirs use ("src/**", "config/");
+
+   --  src/proof/ holds instances for GNATprove only; prove/ sets "prove".
+   type Mode_Type is ("library", "prove");
+   Mode : Mode_Type := external ("PROVOPT_MODE", "library");
+   case Mode is
+      when "library" => for Excluded_Source_Dirs use ("src/proof/");
+      when "prove"   => null;
+   end case;
+
+   for Object_Dir use "obj/" & Provopt_Config.Build_Profile;
+   for Create_Missing_Dirs use "True";
+   for Library_Dir use "lib";
+
+   type Library_Type_Type is ("relocatable", "static", "static-pic");
+   Library_Type : Library_Type_Type :=
+     external ("PROVOPT_LIBRARY_TYPE", external ("LIBRARY_TYPE", "static"));
+   for Library_Kind use Library_Type;
+
+   package Compiler is
+      for Default_Switches ("Ada") use
+        Provopt_Config.Ada_Compiler_Switches & ("-gnat2022");
+   end Compiler;
+
+   package Binder is
+      for Switches ("Ada") use ("-Es"); --  Symbolic traceback
+   end Binder;
+
+   package Prove is
+      for Proof_Switches ("Ada") use
+        ("--level=2",
+         "--checks-as-errors=on",
+         "--warnings=error",
+         "--report=fail");
+
+      --  Lemma_Midpoint_Strict takes CVC5 about 5 s, near the level 2 time
+      --  limit, so it times out when units are proved in parallel.
+      for Proof_Switches ("provopt-float_brackets.adb") use ("--level=3");
+   end Prove;
+
+end Provopt;

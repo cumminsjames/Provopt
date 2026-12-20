@@ -1,0 +1,22 @@
+--  Compiles the library sources directly so -gnata checks their contracts.
+
+with "../config/provopt_config.gpr";
+
+project Provopt_Tests is
+
+   for Source_Dirs use ("src/", "../src/**");
+   for Object_Dir use "obj/";
+   for Exec_Dir use "bin/";
+   for Create_Missing_Dirs use "True";
+   for Main use ("test_search.adb", "test_root_finding.adb", "scipy_cases.adb");
+
+   package Compiler is
+      for Default_Switches ("Ada") use
+        Provopt_Config.Ada_Compiler_Switches & ("-gnat2022", "-gnata");
+   end Compiler;
+
+   package Binder is
+      for Switches ("Ada") use ("-Es");
+   end Binder;
+
+end Provopt_Tests;
