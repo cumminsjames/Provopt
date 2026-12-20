@@ -1,6 +1,6 @@
 name = "provopt"
 description = "Proved optimization: an optimization library in Ada/SPARK"
-version = "0.1.0-dev"
+version = "0.1.0"
 
 authors = ["James Cummins"]
 maintainers = ["James Cummins <163902131+cumminsjames@users.noreply.github.com>"]
