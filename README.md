@@ -1,6 +1,24 @@
 # Provopt
 
 <p align="center">
+  <a href="https://github.com/cumminsjames/provopt/actions/workflows/build-and-test.yml">
+    <img
+      src="https://img.shields.io/github/actions/workflow/status/cumminsjames/provopt/build-and-test.yml?branch=main&style=flat-square&label=tests"
+      alt="Tests status"
+    />
+  </a>
+  <a href="https://github.com/cumminsjames/provopt/actions/workflows/prove.yml">
+    <img
+      src="https://img.shields.io/github/actions/workflow/status/cumminsjames/provopt/prove.yml?branch=main&style=flat-square&label=proofs"
+      alt="Proofs status"
+    />
+  </a>
+  <a href="https://github.com/cumminsjames/provopt/releases/latest">
+    <img
+      src="https://img.shields.io/github/v/release/cumminsjames/provopt?style=flat-square"
+      alt="Latest release"
+    />
+  </a>
   <img
     src="https://img.shields.io/badge/Ada%2FSPARK-2022-blue?style=flat-square&logo=ada"
     alt="Ada/SPARK 2022"
