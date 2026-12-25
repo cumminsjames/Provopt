@@ -2,7 +2,7 @@
 
 name = "provopt_prove"
 description = "GNATprove setup for provopt (not published)"
-version = "0.2.0-dev"
+version = "0.1.1"
 authors = ["James Cummins"]
 maintainers = ["James Cummins <163902131+cumminsjames@users.noreply.github.com>"]
 licenses = "Apache-2.0"
