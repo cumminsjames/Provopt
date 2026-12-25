@@ -1,4 +1,6 @@
-# Provopt
+<p align="center">
+  <img src="assets/logo.svg" alt="Provopt logo" width="40%">
+</p>
 
 <p align="center">
   <a href="https://github.com/cumminsjames/provopt/actions/workflows/build-and-test.yml">
