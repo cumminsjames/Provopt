@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 462" role="img" aria-label="Binary search for 7 in 2, 3, 5, 7, 11, 13. Each iteration rules out values left of Lo as too small and right of Hi as too large, until 7 is found at index 4." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect x="0.5" y="0.5" width="719" height="461" rx="16" fill="#ffffff" stroke="#d0d7d4"/>
+  <text x="28" y="40" fill="#33413c" font-size="18" text-anchor="start" font-weight="600">Searching for 7</text>
+  <text x="28" y="73" fill="#5b6b65" font-size="14" text-anchor="start" font-weight="400">Index</text>
+  <text x="173.0" y="73" fill="#5b6b65" font-size="14" text-anchor="middle" font-weight="400">1</text>
+  <text x="245.0" y="73" fill="#5b6b65" font-size="14" text-anchor="middle" font-weight="400">2</text>
+  <text x="317.0" y="73" fill="#5b6b65" font-size="14" text-anchor="middle" font-weight="400">3</text>
+  <text x="389.0" y="73" fill="#5b6b65" font-size="14" text-anchor="middle" font-weight="400">4</text>
+  <text x="461.0" y="73" fill="#5b6b65" font-size="14" text-anchor="middle" font-weight="400">5</text>
+  <text x="533.0" y="73" fill="#5b6b65" font-size="14" text-anchor="middle" font-weight="400">6</text>
+  <text x="28" y="144" fill="#33413c" font-size="15" text-anchor="start" font-weight="600">Iteration 1</text>
+  <text x="173.0" y="107" fill="#0b5d48" font-size="15" text-anchor="middle" font-weight="600">Lo</text>
+  <text x="533.0" y="107" fill="#0b5d48" font-size="15" text-anchor="middle" font-weight="600">Hi</text>
+  <rect x="140" y="116" width="66" height="44" rx="6" fill="#0b5d48"/>
+  <text x="173.0" y="145" fill="#ffffff" font-size="19" text-anchor="middle" font-weight="600">2</text>
+  <rect x="212" y="116" width="66" height="44" rx="6" fill="#0b5d48"/>
+  <text x="245.0" y="145" fill="#ffffff" font-size="19" text-anchor="middle" font-weight="600">3</text>
+  <rect x="284" y="116" width="66" height="44" rx="6" fill="#0b5d48"/>
+  <text x="317.0" y="145" fill="#ffffff" font-size="19" text-anchor="middle" font-weight="600">5</text>
+  <rect x="356" y="116" width="66" height="44" rx="6" fill="#0b5d48"/>
+  <text x="389.0" y="145" fill="#ffffff" font-size="19" text-anchor="middle" font-weight="600">7</text>
+  <rect x="428" y="116" width="66" height="44" rx="6" fill="#0b5d48"/>
+  <text x="461.0" y="145" fill="#ffffff" font-size="19" text-anchor="middle" font-weight="600">11</text>
+  <rect x="500" y="116" width="66" height="44" rx="6" fill="#0b5d48"/>
+  <text x="533.0" y="145" fill="#ffffff" font-size="19" text-anchor="middle" font-weight="600">13</text>
+  <rect x="288" y="120" width="58" height="36" rx="3" fill="none" stroke="#7fe0b8" stroke-width="2.5"/>
+  <text x="317.0" y="180" fill="#33413c" font-size="15" text-anchor="middle" font-weight="400">Mid: 5 &lt; 7</text>
+  <text x="594" y="144" fill="#33413c" font-size="15" text-anchor="start" font-weight="400">Hi − Lo = 5</text>
+  <text x="28" y="250" fill="#33413c" font-size="15" text-anchor="start" font-weight="600">Iteration 2</text>
+  <text x="389.0" y="213" fill="#0b5d48" font-size="15" text-anchor="middle" font-weight="600">Lo</text>
+  <text x="533.0" y="213" fill="#0b5d48" font-size="15" text-anchor="middle" font-weight="600">Hi</text>
+  <rect x="140" y="222" width="66" height="44" rx="6" fill="#d6e4f5"/>
+  <text x="173.0" y="251" fill="#2f4f78" font-size="19" text-anchor="middle" font-weight="600">2</text>
+  <rect x="212" y="222" width="66" height="44" rx="6" fill="#d6e4f5"/>
+  <text x="245.0" y="251" fill="#2f4f78" font-size="19" text-anchor="middle" font-weight="600">3</text>
+  <rect x="284" y="222" width="66" height="44" rx="6" fill="#d6e4f5"/>
+  <text x="317.0" y="251" fill="#2f4f78" font-size="19" text-anchor="middle" font-weight="600">5</text>
+  <rect x="356" y="222" width="66" height="44" rx="6" fill="#0b5d48"/>
+  <text x="389.0" y="251" fill="#ffffff" font-size="19" text-anchor="middle" font-weight="600">7</text>
+  <rect x="428" y="222" width="66" height="44" rx="6" fill="#0b5d48"/>
+  <text x="461.0" y="251" fill="#ffffff" font-size="19" text-anchor="middle" font-weight="600">11</text>
+  <rect x="500" y="222" width="66" height="44" rx="6" fill="#0b5d48"/>
+  <text x="533.0" y="251" fill="#ffffff" font-size="19" text-anchor="middle" font-weight="600">13</text>
+  <rect x="432" y="226" width="58" height="36" rx="3" fill="none" stroke="#7fe0b8" stroke-width="2.5"/>
+  <text x="461.0" y="286" fill="#33413c" font-size="15" text-anchor="middle" font-weight="400">Mid: 11 &gt; 7</text>
+  <text x="594" y="250" fill="#33413c" font-size="15" text-anchor="start" font-weight="400">Hi − Lo = 2</text>
+  <text x="28" y="356" fill="#33413c" font-size="15" text-anchor="start" font-weight="600">Iteration 3</text>
+  <text x="389.0" y="319" fill="#0b5d48" font-size="15" text-anchor="middle" font-weight="600">Lo = Hi</text>
+  <rect x="140" y="328" width="66" height="44" rx="6" fill="#d6e4f5"/>
+  <text x="173.0" y="357" fill="#2f4f78" font-size="19" text-anchor="middle" font-weight="600">2</text>
+  <rect x="212" y="328" width="66" height="44" rx="6" fill="#d6e4f5"/>
+  <text x="245.0" y="357" fill="#2f4f78" font-size="19" text-anchor="middle" font-weight="600">3</text>
+  <rect x="284" y="328" width="66" height="44" rx="6" fill="#d6e4f5"/>
+  <text x="317.0" y="357" fill="#2f4f78" font-size="19" text-anchor="middle" font-weight="600">5</text>
+  <rect x="356" y="328" width="66" height="44" rx="6" fill="#0b5d48"/>
+  <text x="389.0" y="357" fill="#ffffff" font-size="19" text-anchor="middle" font-weight="600">7</text>
+  <rect x="428" y="328" width="66" height="44" rx="6" fill="#fbdfc8"/>
+  <text x="461.0" y="357" fill="#85420f" font-size="19" text-anchor="middle" font-weight="600">11</text>
+  <rect x="500" y="328" width="66" height="44" rx="6" fill="#fbdfc8"/>
+  <text x="533.0" y="357" fill="#85420f" font-size="19" text-anchor="middle" font-weight="600">13</text>
+  <rect x="360" y="332" width="58" height="36" rx="3" fill="none" stroke="#7fe0b8" stroke-width="2.5"/>
+  <text x="389.0" y="392" fill="#33413c" font-size="15" text-anchor="middle" font-weight="400">Mid: 7 = 7, found</text>
+  <text x="594" y="356" fill="#33413c" font-size="15" text-anchor="start" font-weight="400">Hi − Lo = 0</text>
+  <rect x="140" y="420" width="18" height="18" rx="4" fill="#d6e4f5"/>
+  <text x="166" y="434" fill="#33413c" font-size="15" text-anchor="start" font-weight="400">Too small</text>
+  <rect x="272" y="420" width="18" height="18" rx="4" fill="#0b5d48"/>
+  <text x="298" y="434" fill="#33413c" font-size="15" text-anchor="start" font-weight="400">Still possible</text>
+  <rect x="434" y="420" width="18" height="18" rx="4" fill="#fbdfc8"/>
+  <text x="460" y="434" fill="#33413c" font-size="15" text-anchor="start" font-weight="400">Too large</text>
+</svg>
